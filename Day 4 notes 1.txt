@@ -1,0 +1,586 @@
+MVC LIFECYCLE WITH PYTHON
+---------------------------------------------------------------------------
+***********************python exam result(er) unmodel***********************
+class CMER: # Class Model Exam Result
+    def __init__(self, rno=0, sname=None, m1=0.0, m2=0.0):
+        self.__rno=rno
+        self.__sname=sname
+        self.__m1=m1
+        self.__m2=m2
+        print('Constructor', rno, sname, m1, m2)
+        return
+    def getRno(self):
+        return self.__rno
+    def getSname(self):
+        return self.__sname
+    def getM1(self):
+        return self.__m1
+    def getM2(self):
+        return self.__m2
+    def __str__(self):
+        op=f'\nRoll no: %d' %(self.__rno)
+        op += f'\nStudent Name: %s' %(self.__sname)
+        op += f'\nMark-1: %.2f' %(self.__m1)
+        op += f'\nMark-2: %.2f' %(self.__m2)
+        return op
+'''(COMMENT THIS OUT WHEN RUNNING UCTRL)
+obj=CMER()
+print(obj)
+
+obj=CMER(1001, 'x5', 56.5, 63)
+print(obj)
+'''
+
+---------------------------------------------------------------------------------
+*************************python exam result(er) uctrl****************************
+from unmodel import CMER
+#base class: CMER
+#derived class: CCER
+class CCER(CMER):
+    def __init__(self, rno=0, sname=None, m1=0.0, m2=0.0):
+        print('Constructor : derived')
+        super().__init__(rno, sname, m1, m2)
+        return
+    def getTotal(self):
+        return self.getM1() + self.getM2()
+    def getAvg(self):
+        return self.getTotal() / 2
+    def getResult(self):
+        return 'pass' if self.getM1() > 34.4 and self.getM2() >34.4 else 'Fail'
+    def __str__(self):
+        print(super().__str__())
+        op=f'\nTotal: %.2f' %(self.getTotal())
+        op += f'\nAverage: %.2f' %(self.getAvg())
+        op += f'\nResult: %s' %(self.getResult())
+        return op
+
+obj=CCER(1001, 'x5', 56.5, 63)
+print(obj)
+
+-----------------------------------------------------------------------------------
+***************************python exam result(er) uview****************************
+#file name: uview.py
+from uctrl import CCER
+
+class CVER(CCER) :
+    def readData(self):
+        try:
+            rno=int(input('Enter Roll No.:'))
+        except Exception as e:
+            rno=0
+            print(e)
+            
+        try:
+            sname=input('Enter Student Name: ')
+        except Exception as e:
+                sname=none
+                print(e)
+
+        try:
+            m1=float(input('Enter Mark-1: '))
+        except Exception as e:
+            m1=0
+            print(e)
+
+        try:
+            m2=float(input('Enter Mark-2: '))
+        except Exception as e:
+            m2=0
+            print(e)
+
+        super().__init__(rno, sname, m1, m2)
+        return
+
+    def showData(self):
+        print(f'\nRoll no.: %d' %(self.getRno()))
+        print(f'Student name: %s' %(self.getSname()))
+        print(f'Mark-1: %.2f' %(self.getM1()))
+        print(f'Mark-2: %.2f' %(self.getM2()))
+        print(f'Total: %.2f' %(self.getTotal()))
+        print(f'Average: %.2f' %(self.getAvg()))
+        print(f'Result: %s' %(self.getResult()))
+        return
+obj=CVER()
+obj.readData()
+obj.showData()
+
+
+'''
+Constructor : derived
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+
+Total: 119.50
+Average: 59.75
+Result: pass
+Constructor : derived
+Constructor 0 None 0.0 0.0
+Enter Roll No.:1002
+Enter Student Name: janani
+Enter Mark-1: 55
+Enter Mark-2: 65
+Constructor : derived
+Constructor 1002 janani 55.0 65.0
+
+Roll no.: 1002
+Student name: janani
+Mark-1: 55.00
+Mark-2: 65.00
+Total: 120.00
+Average: 60.00
+Result: pass
+'''
+
+---------------------------------------------------------------------------------
+************************python exam result(esa) umodel***************************
+class CMER: # Class Model Employee salary Allowances
+    def __init__(self, eid=0, ename=None, sal=0.0):
+        self.__eid=eid
+        self.__ename=ename
+        self.__sal=sal
+        print('Constructor', eid, ename, sal)
+        return
+    def geteid(self):
+        return self.__eid
+    def getename(self):
+        return self.__ename
+    def getsal(self):
+        return self.__sal
+    def __str__(self):
+        op=f'\nemployee id: %d' %(self.__eid)
+        op += f'\nemployee Name: %s' %(self.__ename)
+        op += f'\nsalary: %.2f' %(self.__sal)
+        return op
+'''(COMMENT THIS OUT WHEN RUNNING CONTROLLER)
+obj=CMER()
+print(obj)
+
+obj=CMER(1001, 'x5', 300000)
+print(obj)
+'''
+
+------------------------------------------------------------------------------------
+*************************python exam result(esa) ucontroller************************
+
+from umodel import CMER
+#base class: CMER
+#derived class: CCER
+class CCER(CMER):
+    def __init__(self, eid=0, ename=None, sal=0.0):
+        print('Constructor : derived')
+        super().__init__(eid, ename, sal)
+        return
+    def gethra(self):
+        return self.getsal() * 20 / 100
+    def getda(self):
+        return self.getsal() * 15 / 100
+    def getpf(self):
+        return self.getsal() * 35 / 100
+    def getgpay(self):
+        return self.getsal() + self.gethra() + self.getda()
+    def getnpay(self):
+        return self.getgpay() - self.getpf()
+    def __str__(self):
+            print(super().__str__())
+            op = f'\nhra: %.2f' %(self.gethra())
+            op += f'\nda: %.2f' %(self.getda())
+            op += f'\npf: %.2f' %(self.getpf())
+            op += f'\ngpay: %.2f' %(self.getgpay())
+            op += f'\nnpay: %.2f' %(self.getnpay())
+            return op
+
+obj=CCER(1001, x3, 300000)
+print(obj)
+
+---------------------------------------------------------------------------------------
+*****************************python exam result(esa) uview****************************
+
+#file name: uview.py
+from ucontroller import CCER
+
+class CVER(CCER) :
+    def readData(self):
+        try:
+            eid=int(input('Enter employee id:'))
+        except Exception as e:
+            eid=0
+            print(e)
+            
+        try:
+            ename=input('Enter Employee Name: ')
+        except Exception as e:
+            ename=none
+            print(e)
+
+        try:
+            sal=float(input('Enter salary; '))
+        except Exception as e:
+            sal=0
+            print(e)
+
+        super().__init__(eid, ename, sal)
+        return
+
+    def showData(self):
+        print(f'\nemployee id: %d' %(self.geteid()))
+        print(f'Employee name: %s' %(self.getename()))
+        print(f'salary %.2f' %(self.getsal()))
+        print(f'hra: %.2f' %(self.gethra()))
+        print(f'\nda: %.2f' %(self.getda()))
+        print(f'\npf: %.2f' %(self.getpf()))
+        print(f'\ngpay: %.2f' %(self.getgpay()))
+        print(f'\nnpay: %.2f' %(self.getnpay()))
+        return
+obj=CVER()
+obj.readData()
+obj.showData()
+
+'''
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+Constructor : derived
+Constructor 0 None 0.0
+Enter employee id:102
+Enter Employee Name: janani
+Enter salary; 300000
+Constructor : derived
+Constructor 102 janani 300000.0
+
+employee id: 102
+Employee name: janani
+salary 300000.00
+hra: 60000.00
+
+da: 45000.00
+
+pf: 105000.00
+
+gpay: 405000.00
+
+npay: 300000.00
+'''
+***************************************************************************************
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+***************************************************************************************
+OUTPUT CONSOLE SCREEN PREVIEW:
+
+Python 3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)] on win32
+Enter "help" below or click "Help" above for more information.
+
+===================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/unmodel.py ====================================================
+Constructor 0 None 0.0 0.0
+
+Roll no: 0
+Student Name: None
+Mark-1: 0.00
+Mark-2: 0.00
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uctrl.py =====================================================
+Constructor 0 None 0.0 0.0
+
+Roll no: 0
+Student Name: None
+Mark-1: 0.00
+Mark-2: 0.00
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+Constructor : derived
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+
+Total: 119.50
+Average: 59.75
+Result: pass
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uctrl.py =====================================================
+Constructor : derived
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+
+Total: 119.50
+Average: 59.75
+Result: pass
+
+===================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/umodel.py ====================================================
+Constructor 0 None 0.0
+
+employee id: 0
+employee Name: None
+salary: 0.00
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+
+================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py ==================================================
+Constructor 0 None 0.0
+
+employee id: 0
+employee Name: None
+salary: 0.00
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+
+================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py ==================================================
+Constructor 0 None 0.0
+
+employee id: 0
+employee Name: None
+salary: 0.00
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+
+================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py ==================================================
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uview.py =====================================================
+Traceback (most recent call last):
+  File "C:/cmr2spr/python/mvc/console.app/er/uview.py", line 2, in <module>
+    from ucontroller import CCER
+ModuleNotFoundError: No module named 'ucontroller'
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uview.py =====================================================
+Traceback (most recent call last):
+  File "C:/cmr2spr/python/mvc/console.app/er/uview.py", line 2, in <module>
+    from ucontroller import CCER
+ModuleNotFoundError: No module named 'ucontroller'
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uview.py =====================================================
+Traceback (most recent call last):
+  File "C:/cmr2spr/python/mvc/console.app/er/uview.py", line 2, in <module>
+    from ucontroller import CCER
+ModuleNotFoundError: No module named 'ucontroller'
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uview.py =====================================================
+Constructor : derived
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+
+Total: 119.50
+Average: 59.75
+Result: pass
+Constructor : derived
+Constructor 0 None 0.0 0.0
+Enter Roll No.:102
+Enter Student Name: janani
+Enter Mark-1: 55
+Enter Mark-2: 65
+Constructor : derived
+Constructor 102 janani 55.0 65.0
+
+Roll no.: 102
+Traceback (most recent call last):
+  File "C:/cmr2spr/python/mvc/console.app/er/uview.py", line 44, in <module>
+    obj.showData()
+  File "C:/cmr2spr/python/mvc/console.app/er/uview.py", line 35, in showData
+    print(f'Student name: %s' %(self.getSName()))
+AttributeError: 'CVER' object has no attribute 'getSName'. Did you mean: 'getSname'?
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uview.py =====================================================
+Constructor : derived
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+
+Total: 119.50
+Average: 59.75
+Result: pass
+Constructor : derived
+Constructor 0 None 0.0 0.0
+Enter Roll No.:1002
+Enter Student Name: x6
+Enter Mark-1: 39
+Enter Mark-2: 48
+Constructor : derived
+Constructor 1002 x6 39.0 48.0
+
+Roll no.: 1002
+Traceback (most recent call last):
+  File "C:/cmr2spr/python/mvc/console.app/er/uview.py", line 44, in <module>
+    obj.showData()
+  File "C:/cmr2spr/python/mvc/console.app/er/uview.py", line 35, in showData
+    print(f'Student name: %s' %(self.getSName()))
+AttributeError: 'CVER' object has no attribute 'getSName'. Did you mean: 'getSname'?
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uview.py =====================================================
+Constructor : derived
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+
+Total: 119.50
+Average: 59.75
+Result: pass
+Constructor : derived
+Constructor 0 None 0.0 0.0
+Enter Roll No.:1002
+Enter Student Name: janani
+Enter Mark-1: 55
+Enter Mark-2: 65
+Constructor : derived
+Constructor 1002 janani 55.0 65.0
+
+Roll no.: 1002
+Student name: janani
+Mark-1: 55.00
+Mark-2: 65.00
+Total: 120.00
+Average: 60.00
+Result: pass
+
+================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py ==================================================
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+
+====================================================== RESTART: C:/cmr2spr/python/mvc/console.app/er/uview.py =====================================================
+Constructor : derived
+Constructor 1001 x5 56.5 63
+
+Roll no: 1001
+Student Name: x5
+Mark-1: 56.50
+Mark-2: 63.00
+
+Total: 119.50
+Average: 59.75
+Result: pass
+Constructor : derived
+Constructor 0 None 0.0 0.0
+Enter Roll No.:
+===================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/uview.py =====================================================
+Traceback (most recent call last):
+  File "C:/cmr2spr/python/mvc/console.app/esa/uview.py", line 2, in <module>
+    from uctrl import CCER
+ModuleNotFoundError: No module named 'uctrl'
+
+===================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/uview.py =====================================================
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+Constructor : derived
+Constructor 0 None 0.0
+Enter employee id:102
+Enter Employee Name: janani
+Enter salary; 300000
+Constructor : derived
+Constructor 102 janani 300000.0
+Traceback (most recent call last):
+  File "C:/cmr2spr/python/mvc/console.app/esa/uview.py", line 39, in <module>
+    obj.showData()
+  File "C:/cmr2spr/python/mvc/console.app/esa/uview.py", line 28, in showData
+    print(f'\nemployee id: %d' %(self.getRno()))
+AttributeError: 'CVER' object has no attribute 'getRno'
+
+===================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/uview.py =====================================================
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+Constructor : derived
+Constructor 0 None 0.0
+Enter employee id:102
+Enter Employee Name: janani
+Enter salary; 300000
+Constructor : derived
+Constructor 102 janani 300000.0
+
+employee id: 102
+Employee name: janani
+salary 300000.00
+hra: 60000.00
+
+da: 45000.00
+
+pf: 105000.00
+
+gpay: 405000.00
+
+npay: 300000.00
+
+================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py ==================================================
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+
+================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py ==================================================
+Constructor 1001 x5 300000
+
+employee id: 1001
+employee Name: x5
+salary: 300000.00
+
+================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py ==================================================
+
+================================================== RESTART: C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py ==================================================
+Traceback (most recent call last):
+  File "C:/cmr2spr/python/mvc/console.app/esa/ucontroller.py", line 28, in <module>
+    obj=CCER(1001, x3, 300000)
+NameError: name 'x3' is not defined
+
+
